@@ -1,0 +1,21 @@
+# Jekyll Configuration for GitHub Pages
+
+# Site Settings
+title: Anubhav Dwivedi
+description: "Postdoctoral Scholar in Aerospace Engineering - Research in Hypersonics, Plasma Dynamics, and Uncertainty Quantification"
+author: Anubhav Dwivedi
+email: anubhavd@stanford.edu
+
+# Build Settings
+markdown: kramdown
+theme: null  # Using custom HTML/CSS
+
+# GitHub Pages
+github: [metadata]
+encoding: UTF-8
+
+# Exclude files from build
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
