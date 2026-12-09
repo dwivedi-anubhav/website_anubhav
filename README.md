@@ -1,89 +1,31 @@
-# Anubhav Dwivedi - Research Website
+# Anubhav Dwivedi — research website
 
-## Overview
-Professional academic website showcasing research in hypersonics, plasma dynamics, and uncertainty quantification.
+Static academic website for GitHub Pages. No build tools, external fonts, or third-party JavaScript dependencies are required.
 
-## Deployment Instructions
+## Local preview
 
-### GitHub Pages Deployment
+From this directory:
 
-1. **Create a new GitHub repository**
-   - Name it `[your-username].github.io` for a user site, or any name for a project site
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-2. **Upload files**
-   - Upload the `index.html` file
-   - Upload all image files:
-     - profile_new.png
-     - research_pic1.png
-     - research_pic2.png
-     - research_pic3.png
-     - research_transition.png
-     - hypersonic_transitional_wakes.png
-     - NASA_roughness_computations.png
-     - purdue_collaboration.png
-   - Upload your CV file as `CV_AD_Austin.pdf`
+Open http://127.0.0.1:8000. Stop the server with Ctrl+C. This does not publish changes.
 
-3. **Enable GitHub Pages**
-   - Go to Settings → Pages
-   - Select "Deploy from a branch"
-   - Choose "main" branch and "/ (root)" folder
-   - Click Save
+## Editing
 
-4. **Access your site**
-   - Your site will be available at:
-     - `https://[your-username].github.io` (for user site)
-     - `https://[your-username].github.io/[repository-name]` (for project site)
+- `index.html`: biography, research, selected publications, news, teaching, and contact details.
+- `styles.css`: responsive desktop/mobile layout and print styles.
+- `movies.js`: automatic muted looping playback, with a pause control. Pauses offscreen or in a hidden tab and respects reduced-motion preferences.
+- `media/`: original slide 7 MP4s and a compressed side-by-side loop. Both fields share one video timeline for exact synchronization. The page only loads the combined loop and its small poster.
+- `_config.yml`: GitHub Pages metadata and exclusions.
+- `CV_Anubhav_Dwivedi.pdf`: current downloadable CV (approved November 2026 application version).
+- Original scientific images are preserved. Figure links open the full-resolution originals.
 
-## Local Development
+News reports confirmed milestones. Keep submitted manuscripts, proposed courses, and future research clearly distinguished from completed work. Check the CV for dated statuses before a later release.
 
-To test locally:
-1. Open `index.html` in any web browser
-2. Or use a simple HTTP server:
-   ```bash
-   python -m http.server 8000
-   ```
-   Then visit `http://localhost:8000`
+## Publishing
 
-## Customization
+Preview and review changes first. Publishing requires pushing reviewed changes to the repository's configured GitHub Pages branch. Confirm the existing Pages configuration rather than initializing a new repository or changing deployment settings.
 
-### Update Information
-- Edit the header section in `index.html` to update personal information
-- Replace image references with your actual image files
-- Update the Google Scholar link with your profile URL
-
-### Add New Publications
-- Add new `<li>` elements in the publications section
-- Follow the existing format for consistency
-
-### Add News Items
-- Add new `<div class="news-item">` blocks in the news section
-- Keep the date format consistent
-
-### Color Scheme
-- Modify CSS variables in the `:root` section to change colors
-- Current theme uses professional blue/gray palette
-
-## Features
-
-- **Responsive Design**: Works on all devices
-- **Smooth Scrolling**: Navigation with smooth scroll to sections
-- **Sticky Navigation**: Navigation bar stays visible while scrolling
-- **Image Gallery**: Showcase research with captions
-- **Professional Typography**: Clean, readable fonts
-- **Fast Loading**: Pure HTML/CSS, no heavy frameworks
-
-## Browser Compatibility
-
-Works on all modern browsers:
-- Chrome
-- Firefox
-- Safari
-- Edge
-
-## License
-
-© 2025 Anubhav Dwivedi. All rights reserved.
-
-## Contact
-
-For questions or issues, contact: anubhavd [at] stanford [dot] edu
+The legacy `CV_AD_Austin.pdf` remains in the repository for history but is no longer linked and is excluded from the Jekyll site build.

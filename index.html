@@ -1,646 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anubhav Dwivedi - Aerospace & Plasma Dynamics Research</title>
-    <style>
-        :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --text-color: #2c3e50;
-            --light-bg: #f8f9fa;
-            --border-color: #dee2e6;
-            --link-color: #3498db;
-            --link-hover: #2980b9;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background: white;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        /* Header */
-        header {
-            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
-            color: white;
-            padding: 60px 0 40px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .header-content {
-            display: flex;
-            align-items: center;
-            gap: 60px;
-            flex-wrap: wrap;
-        }
-        
-        .profile-photo {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid white;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-        
-        .header-info h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            font-weight: 300;
-            letter-spacing: -1px;
-        }
-        
-        .header-info h2 {
-            font-size: 1.2em;
-            font-weight: 400;
-            opacity: 0.95;
-            margin-bottom: 15px;
-        }
-        
-        .contact-info {
-            margin-top: 20px;
-        }
-        
-        .contact-info a {
-            color: white;
-            text-decoration: none;
-            display: inline-block;
-            margin-right: 20px;
-            padding: 8px 16px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 5px;
-            transition: background 0.3s;
-        }
-        
-        .contact-info a:hover {
-            background: rgba(255,255,255,0.2);
-        }
-        
-        /* Navigation */
-        nav {
-            background: white;
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-        }
-        
-        nav a {
-            color: var(--text-color);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            padding: 5px 10px;
-            border-bottom: 2px solid transparent;
-        }
-        
-        nav a:hover, nav a.active {
-            color: var(--secondary-color);
-            border-bottom-color: var(--secondary-color);
-        }
-        
-        /* Main Content */
-        main {
-            padding: 40px 0;
-        }
-        
-        section {
-            margin-bottom: 60px;
-        }
-        
-        section h2 {
-            color: var(--primary-color);
-            font-size: 2em;
-            margin-bottom: 30px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--secondary-color);
-        }
-        
-        /* About Section */
-        .about-content {
-            font-size: 1.1em;
-            line-height: 1.8;
-            color: #555;
-        }
-        
-        .research-interests {
-            background: var(--light-bg);
-            padding: 25px;
-            border-radius: 10px;
-            margin-top: 30px;
-        }
-        
-        .research-interests h3 {
-            color: var(--primary-color);
-            margin-bottom: 15px;
-        }
-        
-        .research-interests ul {
-            list-style: none;
-            padding: 0;
-        }
-        
-        .research-interests li {
-            padding: 10px 0;
-            padding-left: 30px;
-            position: relative;
-        }
-        
-        .research-interests li:before {
-            content: "▶";
-            position: absolute;
-            left: 0;
-            color: var(--secondary-color);
-        }
-        
-        /* News Section */
-        /* .news-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-        
-        .news-item {
-            display: flex;
-            gap: 20px;
-            padding: 20px;
-            background: var(--light-bg);
-            border-radius: 10px;
-            transition: transform 0.3s, box-shadow 0.3s;
-        } */
-        
-        .news-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .news-item {
-            display: flex;
-            flex-direction: column;
-            padding: 0 0 1.5rem 0;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .news-item:last-child {
-            border-bottom: none; /* remove separator from last item */
-        }
-
-        .news-date {
-            font-weight: bold;
-            color: #0066cc;
-            margin-bottom: 0.5rem;
-            font-size: 1rem;
-        }
-
-        .news-content {
-            color: #333;
-            line-height: 1.6;
-            font-size: 0.95rem;
-        }
-            
-        
-        
-        
-        .news-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-/*         
-        .news-content {
-            flex: 1;
-        } */
-        
-        /* Research Images Gallery */
-        .research-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-        }
-        
-        .research-image {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-        
-        .research-image:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
-        }
-        
-        .research-image img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-        }
-        
-        .research-image-caption {
-            padding: 15px;
-            font-size: 0.9em;
-            color: #666;
-        }
-        
-        /* Publications Section */
-        .publication-list {
-            list-style: none;
-            padding: 0;
-        }
-        
-        .publication-list li {
-            padding: 20px 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-        
-        .publication-list li:last-child {
-            border-bottom: none;
-        }
-        
-        .publication-title {
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 5px;
-        }
-        
-        .publication-authors {
-            color: #666;
-            font-size: 0.95em;
-            margin-bottom: 5px;
-        }
-        
-        .publication-venue {
-            color: #888;
-            font-style: italic;
-        }
-        
-        /* Footer */
-        footer {
-            background: var(--primary-color);
-            color: white;
-            text-align: center;
-            padding: 30px 0;
-            margin-top: 60px;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-                gap: 30px;
-            }
-            
-            nav ul {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            
-            .news-item {
-                flex-direction: column;
-            }
-            
-            .research-gallery {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        /* Smooth Scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
-        
-        /* Link Styles */
-        a {
-            color: var(--link-color);
-            transition: color 0.3s;
-        }
-        
-        a:hover {
-            color: var(--link-hover);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Anubhav Dwivedi, Research Assistant Professor at the University of Minnesota. Computational discovery and design for hypersonic flows, reacting transport, and nonequilibrium plasmas.">
+  <meta name="theme-color" content="#203749">
+  <title>Anubhav Dwivedi | Hypersonic Flows &amp; Plasma Dynamics</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <img src="profile_new.png" alt="Anubhav Dwivedi" class="profile-photo">
-                <div class="header-info">
-                    <h1>Anubhav Dwivedi, Ph.D.</h1>
-                    <h2>Research Associate</h2>
-                    <h2>Department of Aerospace Engineering and Mechanics</h2>
-                    <h2>University of Minnesota Twin Cities</h2>
-                    <div class="contact-info">
-                        <a href="mailto:anubhavd@stanford.edu">📧 anubhavd91@gmail.com</a>
-                        <a href="CV_AD_Austin.pdf">📄 CV</a>
-                        <a href="https://scholar.google.com/citations?user=UhYolZkAAAAJ&hl=en&oi=sra">🎓 Google Scholar</a>
-                    </div>
-                </div>
-            </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <div class="container header-content">
+    <img src="profile_new.png" alt="Anubhav Dwivedi" class="profile-photo" width="200" height="200">
+    <div class="header-info">
+      <p class="eyebrow">Computational fluid dynamics · Aerospace engineering</p>
+      <h1>Anubhav Dwivedi</h1>
+      <p class="appointment">Research Assistant Professor</p>
+      <p>Department of Aerospace Engineering and Mechanics<br>University of Minnesota Twin Cities</p>
+      <div class="contact-links">
+        <a href="mailto:dwive016@umn.edu">dwive016@umn.edu</a>
+        <a href="CV_Anubhav_Dwivedi.pdf">Curriculum vitae <span class="file-type">PDF</span></a>
+        <a href="https://scholar.google.com/citations?user=UhYolZkAAAAJ&amp;hl=en">Google Scholar ↗</a>
+      </div>
+    </div>
+  </div>
+</header>
+<nav aria-label="Main navigation">
+  <div class="container"><ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul></div>
+</nav>
+<main id="main" class="container">
+  <section id="about" aria-labelledby="about-title">
+    <p class="eyebrow">About</p>
+    <h2 id="about-title" class="intro-title">Computational discovery and design<br class="desktop-break"> for hypersonic flows and plasmas</h2>
+    <div class="intro-copy">
+      <p>I study hypersonic flows and plasmas, with applications in atmospheric flight and space propulsion. My research advances computational fluid dynamics to understand how flows become turbulent, how reacting gases transport heat and species, and how plasmas convert energy.</p>
+      <p class="biography">I am a Research Assistant Professor at the University of Minnesota Twin Cities, where I earned my Ph.D. Before returning to Minnesota, I held postdoctoral appointments at USC and Stanford.</p>
+    </div>
+    <div class="interests" aria-label="Research interests">
+      <span>Hypersonic transition &amp; turbulence</span><span>Reacting flows</span><span>Plasma dynamics &amp; kinetics</span><span>Dynamical systems</span><span>Physically constrained learning</span><span>Statistical inference &amp; data assimilation</span>
+    </div>
+  </section>
+
+  <section id="research" aria-labelledby="research-title">
+    <div class="section-heading"><p class="eyebrow">Physics, prediction, design</p><h2 id="research-title">Research</h2></div>
+    <p class="section-intro">I develop computational methods to uncover flow physics and predict transport in hypersonic flows and plasmas. Selected projects are highlighted below.</p>
+
+    <article class="research-area" aria-labelledby="hypersonics-title">
+      <div class="research-layout">
+        <div class="research-copy">
+          <p class="area-number">01 / Hypersonics</p>
+          <h3 id="hypersonics-title">Transition, turbulence, and aerodynamic heating</h3>
+          <p>I study how disturbances grow into turbulence and concentrate surface heating in hypersonic flows. My CFD-based analyses have revealed mechanisms of transition and predicted the characteristic scales of heating patterns observed in experiments.</p>
+          <p>Current work examines how geometry, surface roughness, wall temperature, and freestream disturbances affect transition and shock motion. Statistical analysis connects these individual mechanisms to predictions for uncertain flow environments.</p>
+          <a class="text-link" href="#pub-transition">Selected transition publications ↓</a>
         </div>
-    </header>
-    
-    <nav>
-        <div class="container">
-            <ul>
-                <li><a href="#about" class="active">About</a></li>
-                <li><a href="#news">News</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#teaching">Teaching</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+        <figure>
+          <a href="TFUQ.png" aria-label="Open full-size figure of statistical hypersonic flow prediction"><img src="TFUQ.png" alt="A CFD transfer-function framework connecting uncertain freestream and surface inputs to amplified flow structures." width="2530" height="1274" loading="lazy"></a>
+          <figcaption>From uncertain inputs to flow response: connecting disturbance environments with transition prediction.</figcaption>
+        </figure>
+      </div>
+      <div class="movie-feature" id="statistical-analysis" aria-labelledby="statistical-title">
+        <p class="area-number">Statistical input–output analysis</p>
+        <h4 id="statistical-title">From freestream noise to organized flow structures</h4>
+        <p>A noisy freestream contains disturbances across many length and time scales. The boundary layer selectively amplifies parts of that input, producing organized wall-pressure fluctuations. Statistical input–output analysis connects the spectrum of incoming disturbances to the statistics and spatial structure of the flow response.</p>
+        <figure class="paired-animation">
+          <div class="movie-labels" aria-hidden="true"><span>Freestream forcing</span><span>Wall-pressure response</span></div>
+          <video id="flow-animation" autoplay loop muted playsinline controls preload="metadata" poster="media/forcing-response-poster.jpg" width="1600" height="712" aria-label="Synchronized comparison of freestream forcing and wall-pressure response on a Mach 8 cone" aria-describedby="animation-caption">
+            <source src="media/forcing-response-loop.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="media/forcing-response-loop.mp4">View the animation.</a>
+          </video>
+          <figcaption id="animation-caption"><strong>Left:</strong> pressure fluctuations on the post-shock surface. <strong>Right:</strong> the organized wall-pressure response as the boundary layer filters the broadband forcing.</figcaption>
+        </figure>
+        <div class="movie-controls" hidden>
+          <button type="button" id="toggle-animation" aria-controls="flow-animation">Pause animation</button>
+          <a href="media/forcing-response-loop.mp4" target="_blank" rel="noopener">View larger ↗</a>
         </div>
-    </nav>
-    
-    <main>
-        <div class="container">
-            <section id="about">
-                <h2>About Me</h2>
-                <div class="about-content">
-                    <p>
-                        I am a research associate in the Department of Aerospace Engineering and Mechanics at the University of Minnesota Twin Cities. 
-                        Prior to this I was a postdoctoral scholar in the Department of Astronautics and Aeronautics at Stanford University, 
-                        working with Prof. Kentaro Hara and the Department of Electrical and Computer Engineering at the University of Southern California. I received my Ph.D. in Aerospace Engineering and Mechanics from the 
-                        University of Minnesota, Twin Cities.
-                    </p>
-                    <p style="margin-top: 20px;">
-                        My research aims to build the scientific foundations for <strong>uncertainty-driven design and control</strong> of 
-                        aerospace systems that must perform reliably in extreme, data-scarce environments—from hypersonic 
-                        flight to plasma-based propulsion. These systems operate where nonlinear dynamics, nonequilibrium 
-                        physics, and limited data mean that prediction, control, and design must be developed together within 
-                        a unified uncertainty-aware approach.
-                    </p>
-                </div>
-                
-                <div class="research-interests">
-                    <h3>Research Interests</h3>
-                    <ul>
-                        <li>Computational fluid dynamics of compressible high-speed flows</li>
-                        <li>Plasma dynamics and low-temperature plasmas</li>
-                        <li>Uncertainty quantification and data-driven modeling</li>
-                        <li>Hypersonic transition and aerothermodynamics</li>
-                        <li>Physics-informed neural operators</li>
-                        <li>Data assimilation and Bayesian inference</li>
-                    </ul>
-                </div>
-            </section>
-            
-            <section id="news">
-                <h2>News & Updates</h2>
-                <div class="news-grid">
-                    <div class="news-item">
-                        <div class="news-date">November 2025</div>
-                        <div class="news-content">
-                            Invited talk on estimation of electron dynamics using data assimilation in low temperature plasmas at GEC International online plasma seminar
-                    </div>
-                    </div>
-                    <div class="news-item">
-                        <div class="news-date">October 2025</div>
-                        <div class="news-content">
-                            Invited talk on data assimilation of plasma dynamics and chemistry at 78th Gaseous Electronic Conference held in Seoul, South Korea.
-                    </div>
-                    </div>
-                    <div class="news-item">
-                        <div class="news-date">September 2025</div>
-                        <div class="news-content">
-                            Prof. Kentaro Hara presents our work on state estimation in partially ionized plasmas in space propulsion systems at Structural Health Monitoring 2025.
-                    </div>
-                    </div>
-                    <div class="news-item">
-                        <div class="news-date">June 2025</div>
-                        <div class="news-content">
-                            Our work on spatiotemporal state and parameter estimation of plasma dynamics using data assimilation is published in Physics of Plasmas 
-                    </div>
-                    </div>
-                    <div class="news-item">
-                        <div class="news-date">Mar 2025</div>
-                        <div class="news-content">
-                            Our work on estimation of electron kinetics in low-temperature plasmas using data assimilation is published in Journal of Physics D: Applied Physics
-                    </div>
-                    </div>
-                    <!-- <div class="news-item">
-                        <div class="news-date">Oct 2024</div>
-                        <div class="news-content">
-                            Attended 77th Gaseous Electronic Conference on low-temperature plasmas held at San Diego, CA (USA)
-                        </div>
-                    </div>
-                    <div class="news-item">
-                        <div class="news-date">Aug 2024</div>
-                        <div class="news-content">
-                            Our work on parameter estimation in low-temperature discharges is presented at the 5th-International Conference on Data-Driven Plasma Science (ICDDPS) at UC Berkeley, CA (USA)
-                        </div>
-                    </div>
-                    
-                    <div class="news-item">
-                        <div class="news-date">May 2024</div>
-                        <div class="news-content">
-                            Our work on BENO: Boundary-embedded Neural Operators for Elliptic PDEs is accepted for presentation at International Conference on Learning Representation (ICLR) 2024
-                        </div>
-                    </div> -->
-                </div>
-            </section>
-            
-            <section id="research">
-                <h2>Research Highlights</h2>
-                <div class="research-gallery">
-                    <!-- <div class="research-image">
-                        <img src="research_pic1.png" alt="Re-entry, Propulsion, and Processing">
-                        <div class="research-image-caption">
-                            <strong>Applications in Aerospace Systems</strong><br>
-                            Re-entry vehicles, plasma propulsion, and advanced processing
-                        </div>
-                    </div>
-                    <div class="research-image">
-                        <img src="research_pic2.png" alt="Multiscale hypersonic flows">
-                        <div class="research-image-caption">
-                            <strong>Multiscale Hypersonic Transitional Flows</strong><br>
-                            From SBLI unsteadiness to roughness-induced transition and non-equilibrium wakes
-                        </div>
-                    </div> -->
-                    <div class="research-image">
-                        <img src="TFUQ.png" alt="Uncertainty aware transition prediction">
-                        <div class="research-image-caption">
-                            <strong>Uncertainty-Aware Modeling</strong><br>
-                            Transfer function approach for uncertainty propagation in compressible flows
-                        </div>
-                    </div>
-                    <div class="research-image">
-                        <img src="research_pic3.png" alt="Plasma systems">
-                        <div class="research-image-caption">
-                            <strong>Complex Plasma Systems</strong><br>
-                            Data-driven inference and state/parameter estimation
-                        </div>
-                    </div>
-                    <div class="research-image">
-                        <img src="hypersonic_transitional_wakes.png" alt="Transitional nonequilibrium wakes">
-                        <div class="research-image-caption">
-                            <strong>Non-equilibrium Transitional Wakes</strong><br>
-                            High-fidelity simulations at Mach 10
-                        </div>
-                    </div>
-                    <div class="research-image">
-                        <img src="NASA_roughness_computations.png" alt="Patterned roughness">
-                        <div class="research-image-caption">
-                            <strong>Hypersonic roughness-induced transition</strong><br>
-                        </div>
-                    </div>
-                    <div class="research-image">
-                        <img src="purdue_collaboration.png" alt="Transitional SBLI unsteadiness">
-                        <div class="research-image-caption">
-                            <strong>Unsteady shock-boundary layer interactions</strong><br>
-                            in a cone step configuration at Mach 6
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="publications">
-                <h2>Selected Publications</h2>
-                <ul class="publication-list">
-                    <li>
-                        <div class="publication-title">Spatiotemporal state and parameter estimation of plasma dynamics using data assimilation</div>
-                        <div class="publication-authors">A. Dwivedi, M. Cerepi, and K. Hara</div>
-                        <div class="publication-venue">Physics of Plasmas, Vol. 32, No. 6, 2025</div>
-                    </li>
-                    <li>
-                        <div class="publication-title">Estimation of electron kinetics in low-temperature plasmas using data assimilation</div>
-                        <div class="publication-authors">A. Dwivedi and K. Hara</div>
-                        <div class="publication-venue">Journal of Physics D: Applied Physics, Vol. 58, 175203, 2025</div>
-                    </li>
-                    <li>
-                        <div class="publication-title">BENO: Boundary-embedded neural operators for elliptic PDEs</div>
-                        <div class="publication-authors">H. Wang, J. Li, A. Dwivedi, K. Hara, and T. Wu</div>
-                        <div class="publication-venue">International Conference on Learning Representations (ICLR), 2024</div>
-                    </li>
-                    <li>
-                        <div class="publication-title">Oblique transition in hypersonic double-wedge flow</div>
-                        <div class="publication-authors">A. Dwivedi, G. Sidharth, and M. R. Jovanović</div>
-                        <div class="publication-venue">Journal of Fluid Mechanics, Vol. 948, A37, 2022</div>
-                    </li>
-                    <li>
-                        <div class="publication-title">Reattachment streaks in hypersonic compression ramp flow: an input-output analysis</div>
-                        <div class="publication-authors">A. Dwivedi, G. S. Sidharth, J. W. Nichols, G. V. Candler, and M. R. Jovanović</div>
-                        <div class="publication-venue">Journal of Fluid Mechanics, Vol. 880, pp. 113-135, 2019</div>
-                    </li>
-                    <li>
-                        <div class="publication-title">Onset of three-dimensionality in supersonic flow over a slender double wedge</div>
-                        <div class="publication-authors">G. Sidharth, A. Dwivedi, G. V. Candler, and J. W. Nichols</div>
-                        <div class="publication-venue">Physical Review Fluids, Vol. 3, No. 9, 093901, 2018</div>
-                    </li>
-                </ul>
-                <p style="margin-top: 20px;">
-                    <a href="https://scholar.google.com/citations?user=UhYolZkAAAAJ&hl=en&oi=sra">View all publications on Google Scholar →</a>
-                </p>
-            </section>
-            
-            <section id="teaching">
-                <h2>Teaching & Mentoring</h2>
-                <div class="about-content">
-                    <p>
-                        My teaching approach emphasizes helping students connect analysis, computation, and physical intuition. 
-                        I design courses around visualization, scaling arguments, and problem-driven reasoning. I have experience 
-                        teaching and developing courses in:
-                    </p>
-                    <ul style="margin-top: 20px; margin-left: 30px;">
-                        <li>Fluid Mechanics</li>
-                        <li>Compressible Flows</li>
-                        <li>Computational Fluid Dynamics</li>
-                        <li>Hypersonic Aerothermodynamics</li>
-                        <li>Uncertainty Quantification</li>
-                    </ul>
-                    <p style="margin-top: 20px;">
-                        I have mentored students across disciplines and career stages and remain committed to outreach and 
-                        service that make science accessible to diverse communities.
-                    </p>
-                </div>
-            </section>
-            
-            <section id="contact">
-                <h2>Contact</h2>
-                <div class="about-content">
-                    <p><strong>Email:</strong> anubhavd91 [at] gmail [dot] com</p>
-                    <p style="margin-top: 10px;"><strong>Office:</strong> Department of Aerospace Engineering and Mechanics<br>
-                    University of Minnesota Twin Cities<br>
-                    Minneapolis, MN 55455</p>
-                </div>
-            </section>
+        <p class="movie-note">Animations from slide 7 of my APS DFD 2026 talk. The fields show normalized pressure fluctuations, p′/σ; the displayed time is in microseconds.</p>
+        <details class="related-work">
+          <summary>Talk and related papers</summary>
+          <ul>
+            <li><strong>A. Dwivedi</strong> and G. Berridge, “Statistical input-output analysis of compressible high-speed boundary layers.” 79th Annual Meeting of the APS Division of Fluid Dynamics, Orlando, Florida, November 22, 2026. Conference presentation.</li>
+            <li><strong>A. Dwivedi</strong> and G. Berridge, “Statistical input-output analysis of compressible hypersonic boundary layers.” Manuscript in preparation.</li>
+            <li><strong>A. Dwivedi</strong>, “Statistical model of transition to turbulence in hypersonic boundary layers.” Manuscript in preparation.</li>
+            <li><strong>A. Dwivedi</strong>, P. K. Subbareddy, G. Berridge, and G. V. Candler, “Stochastic input-output analysis of high speed flows.” AIAA SciTech Forum, AIAA 2026-1721, 2026.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="figure-pair">
+        <figure><a href="purdue_collaboration.png" aria-label="Open full-size cone-step flow figure"><img src="purdue_collaboration.png" alt="Mach 6 cone-step configuration and computed vortical structures in a transitional shock–boundary-layer interaction." width="1361" height="1553" loading="lazy"></a><figcaption><strong>Shock motion and separation.</strong> Cone-step flows connect local changes in separation to large-scale unsteadiness.</figcaption></figure>
+        <figure><a href="NASA_roughness_computations.png" aria-label="Open full-size roughness-induced transition figure"><img src="NASA_roughness_computations.png" alt="Computed flow structures over patterned roughness at Mach 7, with a surface-pattern inset." width="1397" height="1443" loading="lazy"></a><figcaption><strong>Surface roughness and transition.</strong> Resolved surface features reveal how geometry generates flow structures and modifies heating.</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="research-area" aria-labelledby="reacting-title">
+      <div class="research-layout">
+        <div class="research-copy">
+          <p class="area-number">02 / Reacting transport</p>
+          <h3 id="reacting-title">Turbulence and chemistry in high-speed flows</h3>
+          <p>I investigate how turbulent mixing and chemical reactions jointly determine heat and species transport in high-speed flows. High-fidelity simulations reveal how fluctuations in velocity, temperature, and composition interact.</p>
+          <p>Our ongoing work on a reacting hypersonic sphere wake shows species transport that simple diffusion models cannot capture. These results inform statistical modeling of reacting flows for aerospace applications.</p>
+          <a class="text-link" href="CV_Anubhav_Dwivedi.pdf">Related work in the full CV ↓</a>
         </div>
-    </main>
-    
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Anubhav Dwivedi. All rights reserved.</p>
+        <figure><a href="hypersonic_transitional_wakes.png" aria-label="Open full-size hypersonic wake figure"><img src="hypersonic_transitional_wakes.png" alt="Mach 10 flow over a sphere with vortical structures developing through its nonequilibrium transitional wake." width="1462" height="1287" loading="lazy"></a><figcaption>A reacting sphere wake at flight enthalpies provides a tractable setting for studying coupled turbulence and chemistry.</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="research-area" aria-labelledby="plasma-title">
+      <div class="research-layout">
+        <div class="research-copy">
+          <p class="area-number">03 / Plasma dynamics and kinetics</p>
+          <h3 id="plasma-title">Plasma dynamics and electron kinetics</h3>
+          <p>I develop models of low-temperature plasmas for space propulsion and plasma-assisted ignition, with additional applications in manufacturing. The focus is on how electron kinetics, reactions, and transport govern ionization and energy transfer.</p>
+          <p>By combining physical models with sparse diagnostics, I have reconstructed evolving Hall-thruster discharges and inferred pressure-dependent electron energy distributions from optical emission spectra. Current work examines gas heating, surface reactions, and ignition discharges.</p>
+          <a class="text-link" href="#pub-plasma">Selected plasma publications ↓</a>
         </div>
-    </footer>
-    
-    <script>
-        // Add smooth scroll behavior for navigation links
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetSection = document.querySelector(targetId);
-                if (targetSection) {
-                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-                
-                // Update active nav link
-                document.querySelectorAll('nav a').forEach(link => {
-                    link.classList.remove('active');
-                });
-                this.classList.add('active');
-            });
-        });
-        
-        // Update active nav link on scroll
-        window.addEventListener('scroll', () => {
-            let current = '';
-            const sections = document.querySelectorAll('section');
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= (sectionTop - 100)) {
-                    current = section.getAttribute('id');
-                }
-            });
-            
-            document.querySelectorAll('nav a').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                }
-            });
-        });
-    </script>
+        <figure><a href="research_pic3.png" aria-label="Open full-size plasma modeling and measurement figure"><img src="research_pic3.png" alt="Plasma systems, a collisional-radiative model, and measurement diagnostics connected through state and parameter estimation." width="2039" height="1984" loading="lazy"></a><figcaption>Models and measurements connect discharge-scale dynamics with electron kinetics and reaction processes.</figcaption></figure>
+      </div>
+    </article>
+  </section>
+
+  <section id="publications" aria-labelledby="publications-title">
+    <div class="section-heading"><p class="eyebrow">Selected work</p><h2 id="publications-title">Publications</h2></div>
+    <p class="section-intro">A selection spanning hypersonic flow physics, plasma dynamics, and computational modeling. The <a href="CV_Anubhav_Dwivedi.pdf">full CV</a> includes the complete publication record, conference contributions, and manuscripts with their current status.</p>
+    <h3 id="pub-transition" class="publication-group">Hypersonic transition and flow dynamics</h3>
+    <ul class="publication-list">
+      <li><h4><a href="https://doi.org/10.1103/sgrw-g148">From oblique-wave forcing to streak reinforcement: A perturbation-based frequency-response framework</a></h4><p>D. Božić, <strong>A. Dwivedi</strong>, and M. R. Jovanović</p><p class="venue">Physical Review Fluids 11, 063901 (2026) <span class="distinction">Editors’ Suggestion</span></p></li>
+      <li><h4><a href="https://doi.org/10.1017/jfm.2026.11284">Onset of separation unsteadiness in hypersonic shock–boundary-layer interaction on a cone-step</a></h4><p>C. Jenquin, E. Cui, <strong>A. Dwivedi</strong>, G. S. Sidharth, and J. S. Jewell</p><p class="venue">Journal of Fluid Mechanics 1033, A11 (2026)</p></li>
+      <li><h4><a href="https://doi.org/10.1017/jfm.2022.697">Oblique transition in hypersonic double-wedge flow</a></h4><p><strong>A. Dwivedi</strong>, G. S. Sidharth, and M. R. Jovanović</p><p class="venue">Journal of Fluid Mechanics 948, A37 (2022)</p></li>
+      <li><h4><a href="https://doi.org/10.1017/jfm.2019.702">Reattachment streaks in hypersonic compression ramp flow: an input–output analysis</a></h4><p><strong>A. Dwivedi</strong>, G. S. Sidharth, J. W. Nichols, G. V. Candler, and M. R. Jovanović</p><p class="venue">Journal of Fluid Mechanics 880, 113–135 (2019)</p></li>
+      <li><h4>Onset of three-dimensionality in supersonic flow over a slender double wedge</h4><p>G. S. Sidharth, <strong>A. Dwivedi</strong>, G. V. Candler, and J. W. Nichols</p><p class="venue">Physical Review Fluids 3, 093901 (2018)</p></li>
+    </ul>
+    <h3 id="pub-plasma" class="publication-group">Plasma dynamics and electron kinetics</h3>
+    <ul class="publication-list">
+      <li><h4>Global eigenvalue method for stability analysis in crossed-field diodes</h4><p>A. M. Castillo, M. M. Hopkins, <strong>A. Dwivedi</strong>, N. L. Bennett, and K. Hara</p><p class="venue">Physics of Plasmas 33, 032108 (2026)</p></li>
+      <li><h4>Spatiotemporal state and parameter estimation of plasma dynamics using data assimilation</h4><p><strong>A. Dwivedi</strong>, M. Cerepi, and K. Hara</p><p class="venue">Physics of Plasmas 32, 063509 (2025)</p></li>
+      <li><h4><a href="https://doi.org/10.1088/1361-6463/adbfa3">Estimation of electron kinetics in low-temperature plasmas using data assimilation</a></h4><p><strong>A. Dwivedi</strong> and K. Hara</p><p class="venue">Journal of Physics D: Applied Physics 58, 175203 (2025)</p></li>
+    </ul>
+    <h3 id="pub-beno" class="publication-group">Learning across geometries</h3>
+    <ul class="publication-list"><li><h4><a href="https://openreview.net/forum?id=ZZTkLDRmkg">BENO: Boundary-embedded neural operators for elliptic PDEs</a></h4><p>H. Wang, J. Li, <strong>A. Dwivedi</strong>, K. Hara, and T. Wu</p><p class="venue">International Conference on Learning Representations (ICLR), 2024</p></li></ul>
+    <a class="text-link" href="https://scholar.google.com/citations?user=UhYolZkAAAAJ&amp;hl=en">All publications on Google Scholar ↗</a>
+  </section>
+
+  <section id="news" aria-labelledby="news-title">
+    <div class="section-heading"><p class="eyebrow">Recent activity</p><h2 id="news-title">News</h2></div>
+    <ul class="news-list">
+      <li><time datetime="2026-11">November 2026</time><p>Served as a session chair at the APS Division of Fluid Dynamics meeting.</p></li>
+      <li><time datetime="2026-06">June 2026</time><p>Our work on oblique-wave forcing and streak reinforcement was selected as an <a href="https://doi.org/10.1103/sgrw-g148">Editors’ Suggestion in Physical Review Fluids</a>.</p></li>
+      <li><time datetime="2025-11">November 2025</time><p>Appointed Research Assistant Professor in Aerospace Engineering and Mechanics at the University of Minnesota Twin Cities.</p></li>
+      <li><time datetime="2025-06">June 2025</time><p>Our work reconstructing spatiotemporal plasma dynamics using data assimilation was published in Physics of Plasmas.</p></li>
+    </ul>
+  </section>
+
+  <section id="teaching" aria-labelledby="teaching-title">
+    <div class="section-heading"><p class="eyebrow">Education and student development</p><h2 id="teaching-title">Teaching &amp; mentoring</h2></div>
+    <div class="teaching-grid">
+      <div><h3>Physical reasoning and computation</h3><p>I want students to understand the physics, apply it to engineering problems, and evaluate their results. My approach connects mathematical analysis with computation, asking students to state assumptions, check limiting cases, and interpret discrepancies.</p><p>At IIT Kanpur, I served as a teaching assistant for Boundary Layer Theory and graduate Finite Element Methods for Fluid Dynamics. My teaching interests include fluid mechanics, compressible flow, computational fluid dynamics, and hypersonic aerothermodynamics.</p></div>
+      <div><h3>Developing independent researchers</h3><p>I have mentored graduate students at Minnesota, USC, and Stanford across aerospace, mechanical and electrical engineering, and physics. I help students progress from a tractable problem and reproducible benchmark to ownership of their research questions, writing, and presentations.</p><p>My outreach includes interactive fluid-mechanics lessons with school students in Minnesota. Observable phenomena offer a starting point for connecting scientific questions with mathematical descriptions.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="section-heading"><p class="eyebrow">Get in touch</p><h2 id="contact-title">Contact</h2></div>
+    <div class="contact-grid"><div><p><a href="mailto:dwive016@umn.edu">dwive016@umn.edu</a><br><a href="mailto:anubhavd91@gmail.com">anubhavd91@gmail.com</a></p><p><a href="CV_Anubhav_Dwivedi.pdf">Download CV (PDF)</a></p></div><address>Department of Aerospace Engineering and Mechanics<br>University of Minnesota Twin Cities<br>Minneapolis, MN 55455</address></div>
+  </section>
+</main>
+<footer><div class="container"><p>© 2026 Anubhav Dwivedi</p><a href="#main">Back to top ↑</a></div></footer>
+<script src="movies.js" defer></script>
 </body>
 </html>
